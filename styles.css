@@ -234,16 +234,17 @@ dialog::backdrop { background: #0e0b08a6; backdrop-filter: blur(5px); animation:
   .table-head span { display: none; }
   .table-head span:nth-child(3) { display: block; grid-column: 2; }
   .table-head span:nth-child(5) { display: block; grid-column: 3; letter-spacing: .05em; text-align: right; }
-  .movie { position: relative; grid-template-columns: 96px minmax(0, 1fr) 64px; grid-template-rows: auto auto auto; gap: 7px 10px; min-height: 170px; padding: 12px 0; }
-  .poster-cell { grid-column: 1; grid-row: 1 / 4; width: 96px; height: 144px; }
+  .movie { position: relative; grid-template-columns: 66px minmax(0, 1fr) 40px; grid-template-rows: auto auto auto; gap: 8px 10px; min-height: 0; margin: 10px 0; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+  .poster-cell { grid-column: 1; grid-row: 1 / 4; width: 66px; height: 92px; border-radius: 8px; }
   .genre { grid-column: 2; grid-row: 1; padding: 4px 7px; max-width: 100%; font-size: 11px; }
   .title { grid-column: 2; grid-row: 2; align-self: center; padding: 0; font-size: 16px; }
   .year { grid-column: 3; grid-row: 1; justify-self: end; font-size: 16px; }
-  .rating { grid-column: 3; grid-row: 3; justify-self: end; font-size: 16px; }
+  .rating { grid-column: 2; grid-row: 3; justify-self: start; font-size: 16px; }
   .rating b { font-size: 16px; }
-  .remove { position: absolute; z-index: 2; left: 8px; top: 128px; padding: 5px 9px; color: var(--ink); background: #17120ed9; font-size: 9px; }
-  .synopsis { grid-column: 2 / -1; grid-row: 4; padding: 0; margin: 0; font-size: 15px; }
-  .movie.expanded .synopsis { padding: 3px 0 0; margin: 0 0 5px; }
+  .remove { position: absolute; z-index: 2; right: 16px; top: 76px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border-radius: 50%; color: var(--muted); font-size: 0; }
+  .remove::before { content: "×"; font: 400 14px/1 "DM Sans", sans-serif; }
+  .synopsis { grid-column: 1 / -1; grid-row: 4; padding: 0; margin: 0; font-size: 15px; }
+  .movie.expanded .synopsis { padding: 8px 0 0; margin: 0 0 2px; }
   footer { flex-wrap: wrap; gap: 8px; font-size: 8px; }
   .empty { font-size: 14px; }
   .removed-movie { font-size: 12px; }
