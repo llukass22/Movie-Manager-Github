@@ -199,12 +199,13 @@ dialog::backdrop { background: #0e0b08a6; backdrop-filter: blur(5px); animation:
 }
 @media (max-width: 650px) {
   .shell { width: calc(100% - 24px); min-height: calc(100vh - 24px); margin: 12px auto; padding: 20px 16px; border-radius: 16px; }
-  .hero .eyebrow { font-size: 14px; letter-spacing: .06em; }
+  .hero .eyebrow { font-size: 15px; letter-spacing: .06em; }
   .eyebrow { font-size: 7px; letter-spacing: .12em; }
-  .hero-total strong { font-size: 25px; }
-  .hero-total span { font-size: 9px; }
+  .hero-total strong { font-size: 26px; }
+  .hero-total span { font-size: 10px; }
   .controls { gap: 6px; }
-  .controls button, .controls select { padding: 0 11px; height: 36px; font-size: 11px; }
+  .controls button, .controls select { padding: 0 11px; height: 36px; font-size: 12px; }
+  .search input { font-size: 13px; }
   .controls select { flex: 1 1 100px; padding-right: 26px; }
   .controls .theme-toggle { width: 36px; padding: 0; font-size: 0; }
   .table-head { display: none; }
@@ -213,14 +214,18 @@ dialog::backdrop { background: #0e0b08a6; backdrop-filter: blur(5px); animation:
   .table-head span:nth-child(5) { display: block; grid-column: 3; letter-spacing: .05em; text-align: right; }
   .movie { position: relative; grid-template-columns: 96px minmax(0, 1fr) 64px; grid-template-rows: auto auto auto; gap: 7px 10px; min-height: 170px; padding: 12px 0; }
   .poster-cell { grid-column: 1; grid-row: 1 / 4; width: 96px; height: 144px; }
-  .genre { grid-column: 2; grid-row: 1; padding: 4px 7px; max-width: 100%; font-size: 10px; }
-  .title { grid-column: 2; grid-row: 2; align-self: center; padding: 0; font-size: 14px; }
-  .year { grid-column: 3; grid-row: 1; justify-self: end; font-size: 14px; }
-  .rating { grid-column: 3; grid-row: 3; justify-self: end; font-size: 15px; }
-  .remove { position: absolute; z-index: 2; left: 8px; top: 128px; padding: 5px 9px; color: var(--ink); background: #17120ed9; font-size: 8px; }
-  .synopsis { grid-column: 2 / -1; grid-row: 4; padding: 0; margin: 0; font-size: 14px; }
+  .genre { grid-column: 2; grid-row: 1; padding: 4px 7px; max-width: 100%; font-size: 11px; }
+  .title { grid-column: 2; grid-row: 2; align-self: center; padding: 0; font-size: 16px; }
+  .year { grid-column: 3; grid-row: 1; justify-self: end; font-size: 16px; }
+  .rating { grid-column: 3; grid-row: 3; justify-self: end; font-size: 16px; }
+  .rating b { font-size: 16px; }
+  .remove { position: absolute; z-index: 2; left: 8px; top: 128px; padding: 5px 9px; color: var(--ink); background: #17120ed9; font-size: 9px; }
+  .synopsis { grid-column: 2 / -1; grid-row: 4; padding: 0; margin: 0; font-size: 15px; }
   .movie.expanded .synopsis { padding: 3px 0 0; margin: 0 0 5px; }
-  footer { flex-wrap: wrap; gap: 8px; font-size: 7px; }
+  footer { flex-wrap: wrap; gap: 8px; font-size: 8px; }
+  .empty { font-size: 14px; }
+  .removed-movie { font-size: 12px; }
+  .removed-title { font-size: 14px; }
   .removed-movie { grid-template-columns: minmax(0,1fr) auto; gap: 5px 12px; }
   .removed-title { grid-column: 1; grid-row: 1; }
   .removed-movie > span:nth-child(2) { grid-column: 1; grid-row: 2; }
@@ -233,6 +238,28 @@ dialog::backdrop { background: #0e0b08a6; backdrop-filter: blur(5px); animation:
   #movie-form { padding: 16px; }
   .controls .add-movie { flex-grow: 1; }
   .movie-match > span { flex-wrap: wrap; gap: 3px; }
+}
+@media (min-width: 651px) {
+  dialog { width: min(520px, calc(100% - 48px)); }
+  #movie-form { padding: 26px; }
+  .dialog-heading { margin-bottom: 20px; }
+  .dialog-heading .eyebrow { font-size: 8px; }
+  .dialog-heading h2 { font-size: 23px; }
+  .dialog-close { width: 31px; height: 31px; font-size: 19px; }
+  .lookup-fields { grid-template-columns: minmax(0, 1fr) 132px; gap: 14px; }
+  #movie-form label { font-size: 9px; }
+  #movie-form label small { font-size: 8px; }
+  #movie-form input { height: 42px; margin-top: 7px; padding: 0 14px; font-size: 14px; }
+  .lookup-button { min-height: 42px; padding: 10px 20px; font-size: 13px; }
+  .lookup-status { margin-top: 16px; font-size: 12px; }
+  #movie-matches { margin-top: 12px; }
+  #movie-matches legend { padding-bottom: 10px; font-size: 11px; }
+  #movie-form .movie-match { gap: 12px; margin-bottom: 8px; padding: 12px 14px; }
+  #movie-form .movie-match input { width: 16px; height: 16px; flex-basis: 16px; }
+  .movie-match strong { font-size: 13px; }
+  #movie-form .movie-match small { font-size: 8px; }
+  .search-help { margin: 10px 0; font-size: 11px; }
+  #confirm-movie { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
