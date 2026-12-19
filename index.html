@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Watchlist" />
-    <title>After Hours — Movie Manager</title>
+    <title>Personal Movie Watchlist — Movie Manager</title>
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/movie-manager-192.png" />
     <link rel="apple-touch-icon" href="/icons/movie-manager-192.png" />
@@ -19,7 +19,7 @@
   <body>
     <main class="shell">
       <header class="hero">
-        <p class="eyebrow"><span></span> Personal movie watchlist</p>
+        <h1 class="eyebrow"><span></span> Personal movie watchlist</h1>
         <div class="hero-total"><strong id="movie-count">114</strong><span>titles saved</span></div>
       </header>
 
@@ -28,7 +28,7 @@
         <select id="genre-filter" aria-label="Filter by genre"><option value="all">All genres</option></select>
         <button class="recent-filter" id="recent-filter" type="button" aria-pressed="false">Recently added</button>
         <button class="sort-toggle" id="rating-sort" type="button">Rating <span>↕</span></button>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" title="Toggle color theme">Dark mode</button>
         <button class="add-movie" id="add-movie" type="button">+ Add movie</button>
       </section>
 
@@ -46,8 +46,10 @@
     <dialog id="movie-dialog">
       <form id="movie-form">
         <div class="dialog-heading"><div><p class="eyebrow"><span></span> IMDb lookup</p><h2>Add a movie</h2></div><button class="dialog-close" id="dialog-close" type="button" aria-label="Close">×</button></div>
-        <label>Movie title<input id="new-title" type="text" autocomplete="off" placeholder="e.g. Arrival" required /></label>
-        <label>Year <small>Optional, for a more precise match</small><input id="new-year" type="number" min="1888" max="2100" placeholder="e.g. 2016" /></label>
+        <div class="lookup-fields">
+          <label>Movie title<input id="new-title" type="text" autocomplete="off" placeholder="e.g. Arrival" required /></label>
+          <label title="Optional, for a more precise match">Year <small>(optional)</small><input id="new-year" type="number" min="1888" max="2100" placeholder="e.g. 2016" /></label>
+        </div>
         <p class="lookup-status" id="lookup-status" aria-live="polite"></p>
         <button class="lookup-button" id="search-imdb" type="submit">Search IMDb</button>
         <fieldset id="movie-matches" hidden>
