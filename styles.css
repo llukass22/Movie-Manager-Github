@@ -241,8 +241,8 @@ dialog::backdrop { background: #0e0b08a6; backdrop-filter: blur(5px); animation:
   .year { grid-column: 3; grid-row: 1; justify-self: end; font-size: 16px; }
   .rating { grid-column: 2; grid-row: 3; justify-self: start; font-size: 16px; }
   .rating b { font-size: 16px; }
-  .remove { position: absolute; z-index: 2; right: 16px; top: 76px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border-radius: 50%; color: var(--muted); font-size: 0; }
-  .remove::before { content: "×"; font: 400 14px/1 "DM Sans", sans-serif; }
+  .remove { position: absolute; z-index: 2; right: 16px; top: 76px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border-radius: 50%; color: var(--muted); font-size: 0; line-height: 1; }
+  .remove::before { content: "×"; position: absolute; top: 50%; left: 50%; display: block; font: 400 14px/1 "DM Sans", sans-serif; transform: translate(-50%, -52%); }
   .synopsis { grid-column: 1 / -1; grid-row: 4; padding: 0; margin: 0; font-size: 15px; }
   .movie.expanded .synopsis { padding: 8px 0 0; margin: 0 0 2px; }
   footer { flex-wrap: wrap; gap: 8px; font-size: 8px; }
