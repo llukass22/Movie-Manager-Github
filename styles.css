@@ -154,9 +154,14 @@ dialog::backdrop { background: #0e0b08a6; backdrop-filter: blur(5px); animation:
 .lookup-status:empty { display: none; }
 .lookup-button { min-height: 38px; padding: 9px 18px; margin-top: 12px; border-radius: 22px; font-size: 11px; }
 #movie-matches { order: 2; min-width: 0; margin: 10px 0 0; padding: 0; border: 0; }
+#movie-matches:not([hidden]) { overflow: hidden; transform-origin: top; animation: matches-expand .48s var(--ease) both; }
 #movie-matches legend { padding: 0 0 8px; color: var(--muted); font-size: 10px; }
 #movie-results { max-height: 32vh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 #movie-form .movie-match { display: flex; align-items: center; gap: 10px; margin: 0 0 7px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); cursor: pointer; text-transform: none; letter-spacing: 0; transition: border-color .18s ease, background-color .18s ease; }
+#movie-matches:not([hidden]) .movie-match { animation: match-in .32s var(--ease) both; }
+#movie-matches:not([hidden]) .movie-match:nth-child(2) { animation-delay: .04s; }
+#movie-matches:not([hidden]) .movie-match:nth-child(3) { animation-delay: .08s; }
+#movie-matches:not([hidden]) .movie-match:nth-child(4) { animation-delay: .12s; }
 #movie-form .movie-match input { width: 14px; height: 14px; flex: 0 0 14px; margin: 0; accent-color: var(--accent); }
 .movie-match > span { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
 .movie-match strong { color: var(--ink); font: 400 11px/1.4 "DM Sans", sans-serif; overflow-wrap: anywhere; }
@@ -185,6 +190,8 @@ dialog::backdrop { background: #0e0b08a6; backdrop-filter: blur(5px); animation:
 }
 @keyframes panel-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes matches-expand { from { max-height: 0; opacity: 0; transform: translateY(-8px); } to { max-height: 1000px; opacity: 1; transform: translateY(0); } }
+@keyframes match-in { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes detail-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -210,6 +217,19 @@ dialog::backdrop { background: #0e0b08a6; backdrop-filter: blur(5px); animation:
   .controls select { flex: 1 1 100px; padding-right: 26px; }
   .controls .theme-toggle { width: 44px; padding: 0; font-size: 0; }
   .controls .theme-toggle::before { font-size: 20px; }
+  .dialog-heading .eyebrow { font-size: 9px; }
+  .dialog-heading h2 { font-size: 25px; }
+  .dialog-close { font-size: 20px; }
+  #movie-form label { font-size: 11px; }
+  #movie-form label small { font-size: 10px; }
+  #movie-form input { font-size: 15px; }
+  .lookup-button { font-size: 14px; }
+  .lookup-status { font-size: 14px; }
+  #movie-matches legend { font-size: 13px; }
+  .movie-match strong { font-size: 14px; }
+  #movie-form .movie-match small { font-size: 10px; }
+  .search-help { font-size: 13px; }
+  #confirm-movie { font-size: 14px; }
   .table-head { display: none; }
   .table-head span { display: none; }
   .table-head span:nth-child(3) { display: block; grid-column: 2; }
